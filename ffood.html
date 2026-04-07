@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fast Foods</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --beige: #f3efe8;
+      --latte: #e8dcca;
+      --coffee: #6e4c2b;
+      --caramel: #b88c5a;
+      --milk: #fdfaf6;
+      --shadow: rgba(0, 0, 0, 0.08);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: linear-gradient(145deg, var(--beige), var(--latte));
+      font-family: "Inter", sans-serif;
+      color: var(--coffee);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+    }
+
+    .menu-container {
+      background: var(--milk);
+      box-shadow: 0 20px 60px var(--shadow);
+      border-radius: var(--radius);
+      max-width: 1100px;
+      width: 100%;
+      padding: 40px 50px;
+      border: 1px solid rgba(110, 76, 43, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .menu-container::before {
+      content: "";
+      position: absolute;
+      top: -80px;
+      right: -80px;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(184,140,90,0.2), transparent 70%);
+      border-radius: 50%;
+      z-index: 0;
+      animation: move 10s ease-in-out infinite alternate;
+    }
+
+    @keyframes move {
+      0% { transform: translateY(0) translateX(0); }
+      100% { transform: translateY(30px) translateX(-40px); }
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+      position: relative;
+      z-index: 2;
+    }
+
+    header h1 {
+      font-family: "Playfair Display", serif;
+      font-size: 2.8rem;
+      color: var(--coffee);
+      letter-spacing: 1px;
+    }
+
+    header p {
+      color: var(--caramel);
+      font-size: 1.1rem;
+      margin-top: 8px;
+    }
+
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      z-index: 2;
+      position: relative;
+    }
+
+    .item {
+      background: #fffdfa;
+      border-radius: var(--radius);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+      padding: 20px;
+      text-align: center;
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .item:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.1);
+    }
+
+    .item img {
+      width: 90px;
+      height: 90px;
+      object-fit: contain;
+      margin-bottom: 10px;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .item h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 1.4rem;
+      color: var(--coffee);
+      margin-bottom: 6px;
+    }
+
+    .item p {
+      color: #7a6045;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+
+    .price {
+      color: var(--caramel);
+      font-weight: 600;
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+    }
+
+    button {
+      background: var(--coffee);
+      color: var(--milk);
+      border: none;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: var(--caramel);
+      transform: scale(1.05);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 0.9rem;
+      color: #8d7b6a;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="menu-container">
+    <header>
+      <h1>Valora Restaurant</h1>
+      <p>Fast food 🍔</p>
+    </header>
+
+    <div class="menu">
+      <div class="item">
+        <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxISEhUSExIVFhUWFxcVGBgWGBUXGBcXGBUXFhcYGBUaHSggGBslHRcXJTEjJSotLi4uGB8zODMtNygtLysBCgoKDg0OGxAQGy8lICUtLSstLTItLS8tLy0vLS0tKy0rLysrLS4tKzUvLS0tLS0vKy0vLS0tLSstLS0tLS0tLf/AABEIAOEA4QMBIgACEQEDEQH/xAAcAAEAAgMBAQEAAAAAAAAAAAAABAUDBgcBAgj/xAA/EAABAwIDBgQCBwYGAwEAAAABAAIRAyEEEjEFBiJBUWETcYGRMqEHQrHB0eHwFCNSYpLxFTNDcoKiF1OyJP/EABoBAQADAQEBAAAAAAAAAAAAAAACAwQFAQb/xAAwEQACAQMCBAMHBAMAAAAAAAAAAQIDBBESIRMxQVFhkfAFFCIycYGxFaHR4TNCUv/aAAwDAQACEQMRAD8A7iiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAijY7HU6Lc1RwaFq9Xe/xagZSGSn9Z7gcx/2hpsq51oQ2bLIUpT3SNwc4C5MDuoOI2vSaJzgg6EEZZvaetitH2yKlWrq5rSLNc4kmLZiyeHnrdfHhBlMNfWa0NMtZNy6Z+ECSqXcPoi9Wy6s2TF71imcj6bg8mGwOE6cyR1heO3taGvlrQ9pygFxcDpeWAwL/Ja+CWnNxOdEA58pE31M2sFGFIRJAE63n5wJ9lXxZ9yxUIdjaW7zuPC5gpkMDyXxz0hs3Gt56WuvmtvRlaCHUrjm6ePkJbNtfZUGNHG0ijTYC1tgc0nk4CIvax91EqtL3Fjm5nzlDRlpxrMhrCT90I6s+4VGHY2g71uyF7KReJcBkvmLZ5TMT29F7gd9KdQTAaRAIc7KZiTBIvC09uI/Zarwwy5sgHM4tEiLsgSRP2Knx+NzMaMjQ8SXvE5nkySSJgXKg6811Jq2g+h0ylvnh9HPZMgQHC09fLrorGnt+iROax00ggakGdAuZYJ1KpRYwgONMAlj/DBcHO4vDfZ3fWVmo4xtMNFA1X03y2k1zqlMNcCS4tqWaRrIJSN1LwIytY9DqlDHUntzMqMc3qHAhZ2uBEgyFzGpiKlHDjEtY1wLg00pzkOBcMzX5iXDS3KD3WTdjbeJqMqO8VgguJpnMCwNF3QRIkmNYtorldb4aKXbbZTOlotX3e3wbiKXiOZlIsRM+vYG/sthwuKbUaHA2Pv7LRCpGazFlE6coPDRnREUyAREQBERAEREAREQBERAFGx+MFJuaJPIafPkpDjAlajtKrULm1c03cA03AF4MehPsqK9XhxyW0aetkDFVsxFXFtJc+fDZbI1vYA9OZuor3MdL2tygOZTaLS9zyQDyDQA06eqz7VeXBjPi0c46AG+UTz8lXOYuPUrtS23/Pn67HVhTTXrB94vF0qNYimw1ZEvc50X0aMwbfn+Kjt2lUefDFRlIOJl0GwjTNc8vc8ln242XspgNDWszANM3cSDmdzdZV1XClj8rhcRmHOCAfSxUJ1pReFy8Nv7LIQi1l8yTtNnhU2PbV8QPeWCBBsDJue3zCq3Yx3dWOIxsS1tKmGOytIAObJMuGeZzG1+Sh7XqU3PBpUwxsQRJMnkR0SdbKzF/bc9hDo1+CwFXDMJNN5NQkOp5iWCReHvAgE9VVVhVqYrw2ZWVHfwVHESWlxPiEySRP4JsvxszjSYHmIMta4NE6y6wVXg9pVKVXx2O4zN4bHFrDQIHopKtmKz+w4WG8GelXoRVZVL/EDjlqNMtkTMg3N+f2c2FoYdxGfEOALMxim4EPtwk3Ea37d1Ep0qRo16tRzjXc/gbBAMkOc8wIvLhHKPJQQ10W1XjnjsTUM9w2uT1Utm0anh+DmPhzOU6TMzHL0UjFVKZw+Ha2nFVoqeK6PiJfw35gNHpKmbvV2PY7C13ZKZzVQ4AZs4DYbmMiLT11ErxbvGST+XLRK2biMxFWhTpse18eF4tRpqAt0a02IJI56t941badariGvotfmAggDO4CYdoOICefWFDwxNCpTrU3tflJc094IIcw3aYP4FfeCxJbiBWJN3EvyEtcQZJAIIi8GOy94nJMr4XNotMVseqSa4qcD4PF+7zCYcDHwdLj85tLbDi5ga4h4tleWuaTyBqAB3qqrCbSqNNS+ZtT4g7ikSSRPKZMrH+z53k02ETJDRLiB0nUgJxUvlPOE/9jpO7+9oe7wMS3wawtJPC/yPIx78ltS4pSdM+KHOsADPE2NCJ1F9OfZb3uZt0eEylUknMGNOsToD0vYLo2t3qemXr6nPubXT8UTcERF0DAEREAREQBERAEREBF2lUIYYsSQ0HpP5StfLMzRfT74ifSPdX+0actB6GfuUEsHv/b8FiuIuUjVRlhFZicJmZla28DiJ/mvbyAULE4KSMrSA0EEnVxnWOUR81sbGjmFHw4IHHrJ9iTE94hZ5UU1uXRqtFFVwZcGGm0DwzmeTcucASGgdO3ko+EFOs2o98S6SapsGNygNjkAI/FWWJY4MLBAJLiSJJPFOugtA91CxmEazDFgAu9hiCARI4SOYADlTpS8t+xcpZ8yFsek1laoahbkpi5eLEOjKQDoSD9usrWWUKjnmJcHOOQAGSJtwjtyV/tFpqPc8jW5gWAA0nqsezKgpVGvcLCdOUtIke6zSSbUVyzzNMW0nLrg1/wAZ7Q9jHuAfZwBImJEH3PuoBoxYBW2Jpt8R+WcmbhnWOc+s91FqUTyVO62L01zMuxMWaLapFPNVePDpnkwOBBAEXcZ+XnOLEYTw8Oxr2FuJD3Go0j6hnJB0IgN05ly+sDWqU2VKZAex98pmzxOR7SLtc2dQpu18S17Gn95UqNaGhzsocRM8QFiblaE04YKnlTyQqIo+CXO8QVMpgAAy/wCq0Ry0vqrHCYNlGoKjzSrNEgMBeDnsQajS34QJlvUhMLs9lWm59F7s1IBz8wyxYuEW14T1HdZKRfiKsWLnXMWsIb+HuvNLXTfoea85326lW+lJNvZZKeCKt8Nhx21uffT9dFb4fD05M8tO8dZ63UY08nsq2DXKGCj7VZ7OwrgxjMs1AX5ajTDrmWAjn9YdpCuvCpF5Y25Dc+nIGCZ56hetpAfbPOQdQpKDiyt1NSKelh25s9Q2ESOZBMH7ZWDBTSqMqAaEOAPMSCPtVrtCXDi1nWIsbx31Poq2vWdAvdg4T0jiHzK9i0nt0PHujqdN4cAQZBEg9l9KFsWpmw9F2k02H3aCpq+hTysnEaw8BERengREQBERAERQ9p47wWh2Uukxbym5UKlSNOLnN4SJRi5PCJZEqBUwhaLcX2qF/jL3CQ0NEaujX+qPmtL3+3mqCk2iysZqTnyQ3gFokXufsWSd3SlHUt167my3tKlSoqa2yb94YAlQ3uABJdaYlUW4e8v7VS8Kof31MAH+dugd58j381g3+2S+pQcaLZdmD3ATmcGtIgddQY5wOa8nJOGuKLFbuFfg1XjfmXlR0ybWFu8z+SrqmODhE259oFwR1XDa+0qzLMq1WRya97YPOwNjZSsLt7FEOe7FOBtAIBLhebxEgdbmQqHusnQn7OlCWE8+vudax9QVGsZOVrHF5jUuiL+Qsq/ENsSfNSMDsx4wdKvVJ8UgF2gubwWgQLWVd+11Acwg9iBHsudVuKaliXh/RVCnLfT0K6s+ORUbxTIkGLT3E3CibS2zXa45WNeGy95cCQwcRA1gTlcPRQdp7dr0oltEtc5zW2eDDY4oJgAzoD1VsKOpZRdiWcGw7X2gKtTO1gY0DKGiNBMTHP8ABRjVWsjeurzpUo7Bw97r7O9r/wD0M9yreBJvLHCqJYSNlwtTJngkZ4zXN4uJHNZcDWLHl7TEtLItoSD9w91rOL3rxFXNV8AQ0NaXNDsrZs3MepgxJ5c4UanvliGgtDGAGztZI6T0UlQeSDhPqjoFHEcJj9dPms9DGFx1vK5mN88QGhgawCZsCCfMysVPejE5g4Ogi4AAifI6qXu7IxhKTwdeo4loeHOdlcwGTMWIMtPa2nkvW7foF2UPHpJHuLLjNTaVWoeN7nSZIk3ceZ6lbFsnd3GVQ1zAWcUDMS2BHxERp8zOhvEJUmtkao2lNR1VJ4OkY7aNKQwOBcdA3iJkTYBT9n7Ca7irTHJkx/URf0H5LFu/sZmFZnqPD6pHE8gNt0aOQ78/ksVfe/CjEUsO55h7wxxbykwJPISRPYlXU6SW8+ZzqnxNxpZaXU3PZ9UE5WDhaMpjRoAsPssrFfFKk1oDWgADQDRfa6kVhHKk8sIiKREIiIAiIgMGNrFjHOaAXBpytJyhzoJa2eUnmqKjUrubGKfTcT9Sk3LTFwRxOJc4iImQDJsrXbT2spOqu/0wXctOlyAOS5nvHvvDslOm6SS0Eg9tGxczI6SDyVFZ7YZfRg3yM292Xxml7uBwAaOTSBBHadf7LXxSy1Wva2m8NNmvjIbH4pIjtfWF97Nwxc59TEuNTO2CwnjH1hBtDuYgALNgtiOqMFbDuz0yXAscQ14LTBuLE6dNVx7hNSy+Xc6NCbovVHfbBU1trVKeK/aKbGU3Nd8LBDI0LbagroGx976GLGW7KkXa6L/7T9YLVcZsh4B/dOnyn5iVWeAWGfCLSOfEOcqFO50bJ5NVxXpV4rVBprbJuu2dgYevepRY483aO/qbBWuHdLD06ragzFrTPhuMtJGgJiYlfDd6KzeQjvJ+cqNid7agj92w+cq/jQnsZIVpwWFI3PB7SOJFSmGwWiYm3p6SsFNjWiC260PD7xYhjnPp04L9TDiPTslTbuOfyjybf5yuPXs3KWY7fV9C+FaK7+Rs+0tnU35iCWFwyuLXObmaDIDoIkTdaZvTgaV3048Rx4g3LlERcHLJmO1ysGJr4yof8iu8jq0tHpP4LYd2cJWqWxNF1MW1a0SBa7hdareEqC+Kax2yv5PeNNvMI+ZomBcxlVvighuYSQCYEjoQfYhWO39lsolr2VW1KdUudTykOhgMAPINnC1vs0Xb8BhKdMfumN82wT+Kw47ZWGr/AObQpPPUsbm/qiQutFKSymeRvpxl8RwanXc1rmB5DXxmaDZ2Uy2Rzgqa3FYduGex1Brqzjw1S9wLGzTIhmk8Lxys5dMxH0d4BxlrXs7B7iP+0n5qj25uVkaRTpNe0XGUND7aSYzOPqkouO5fP2hTktov19zTq9Z+JZTphrWhoY2wAEU2uDHay5xzuk9h6StnbsAn95U8w23/AGP4KE5j6Z+EjlEGy8OPd0HzUeJ2MXvLT22N12XQwmHuGtBH1jd39RuFOfvUG2pgunSB960LCYxx1a0/8W/gtr3Y2m1uIo+I1opgEP4MwPxEEtAubgW6BVuo08MrdXVvjJD3h2xjnnKWuY0ieE5rHq5tgeyjYGoXYmjWxBDWtfQLyBcspZWkmOeVt+pur1mBq1TYEtDpDnggFoPTW/3r6bumXAh7jBBFhyWaV3FS3NkK9TRphBLxO3Yeuyo0PY5rmuEhzSHNI6gixWRc6+jinXwlV2De4PoOa6pTdfM2oC3MyOhBJ82nquiSu7RqxqwUo8jh1Kbpy0s9ReL1WlYREQBEXiAod/KobgK5LC8ZWiBqJe0ZvITPouTYfCNcXVKgLzALZAgiHMIJuZh7fZd1eJEariO99OphMW5gY0UqjiWhoIa1hsA0SYiLiBBBgRCy3CxiRstZZzEx1WVHVeJxByTEyIkOBJv8QIAHU81B2FvA7Cub0qZeE8y4AB44jIDpBPMXVhTx7Q4Pc9mYZibiQ0/CA4i8WmRo0DkvMRgG+HUayCKQqP4AWtAa2XDjNgZNp5+QVE4KaxjJoUsczokSJg9wdQeixPatS2BtOpR8M1nNyuGZ8lohrmgs1dIdLgLiLLc6VHP8JBkSDNiLRB56r526s505qKWU+RfCoupAqYRh1YDPYLB/hlL+BvsFNqmFjY5YcsvTZGqbNp/wj2X3h8K1ujQPRZa9ZrGlziAAJJNhHVc/2pv451Usw4aWAGXukTBElo1Ivqp0qFWs9MFn8HurC3Zv1QtCq9o7Up02klwAHUwtE2jt7EvgZg2f4OIun4QOd+kdFUVYc8Oe4iTBzEkiLGxmPX7LrdT9lyf+R4+hDiJctzaBvkA8im4vPINBJP5KVhPpFq38WjmHZwmJizjEeWi1LBEGrFMANBN5IJGXisCSAWzf+YhY8Xic1NouB4j33bFnQB21m3f1XWo2dOlvHPn6RRUqOezSOp7L3nw9chjKmWob+HUhrj2aZh3oTCu2NJtBnUrgz6AFxIJ06HS/lZ1/Lqr/AGRvXi6VN9IVXGWloL5c5hMglh1EWsZAjRbkZmuxE322nVfinlkNpt4GmPignM6fOR5AKpp7Lq1Q57y+xLYHURNtY7qYcW1zmgNabGWukwGkamRfXTks+HxeWnkDix2bMZkAQD9WJLtNeceYrwluWbvYhUtj6DOZvIzG0CdZhWDaYoAVKb4Lhobu11M6HSPNe5yxgZJNNxa5xbDjDZALmgnKYJGWdBym/wA0Ma5rm5rwCQC0XJEwSYcQRH+0yfOM46lhkovHItMFtzEOEh5MC4EGDaJMcOvNSqe28TSfnNVjspAc0AiRzcxwJ9iLyFW4LFsDSIdMfFIBAAMujmSCRAImBqdfcIMRXq/s+HoTUc0cIAIa0tbxumzdAcxjijnAVDtqMnhRXkT1yS3Z0/dnG08Ti6WR0mlTfWMcnOApNae8VHmD0HULfZWl7gbm/sIdVqEOrvaGnKTlY3UgH6xJgknSABzJ3KV0LWhwaagcy4qa55R9gr0L4C+wtJSeoiIAvF6vCgPkrWt5dmU6rhnaCCJB6ETMdNQtkKh7Qw+dhHPUfrylY7+g61BxjzW6+qLrepommcm2nu2+nUz0q2VuaWhwDo0MX5ZpPqqPFbOrNa4NqUzmAEiGutqcwvoIibhbvtPBOdVZmFgDI6WVnTwFPKGxoNRzsuJbVrlx+J48GjrzVJb4ycbx1SsCM9MuAEEnjmzWkj0EfZELa/o/3vk/slY5ZcfAcZFiZFIzfy9ui2TG7p0XnNEG/wANp84VRitwg50S4jWTBjrr091oqt1YOM19yOIdGbPUqyYWDEYxlNpe9wa1okkmAAOpUfD4CtTp8VQPIFiQQ+JjiHM6XWg75UcXWqeGWubSBEAfWP8AE6fs5Lj0rOcqmmWy7/wXuUdOUQt697HYx/hsOWg28GxqEGxd/L0b730qsNXDQ4loMtc0ERqQG2sQevXuDcYaux8SCQ2m4js0nsbCVnp7DrRLhUAOs03W8xPdfRU406UNMORkeqT3MjMec4gAEm5cAb65jI63PrqpWNwrM9MZ5Y4EteBZzrEt4jrcAydXLLs/YrjGWuGuaQRLRY2vEjp1VjQ3HxGrMUwA3sxw5g/xdQPZVu5oQ+aX5LHTmzV8ji4iQMp0te8ESTeO0rPRe0mcwc1gHA6RLrEwAfhgHnMlbL/46rk5jiWTr/lmOZsM0D8lIofR5WEk4uHGYc1pESZPNeq7oY2l+zIOnI1N+HdUh7QGubcl0RlMQQ2TIAvp/FMxaLTr6kjuY4b206DU2W+Ufo5IblOJ5h0hgDgb/C7VuvyCy/8Ajmh9atVd6gDvoF5K+opbP9hGk87mkUn0qruJ1Sm7KGl0sggAyCOERpA6EdJP1WoUqYDxWDwYJDDxNIJBBztEzYg6a20nfW7h4UCIJ8zf35KywW7mGojhpsnQSAT7lVS9pU+UU2ySoeJznB53sbkYTwuBOWDJJIcXQRaRpre40WZmycS82a7pwxeP5+nZdSp4Wlq6HGOXwj8Vmdi2NbAACtVeT3lsRcVyW5zjCbquv4sgdJNu06rrO5OJaMJTYIHhzTtbQ2J7kEE91p208dMgc1YbpViKb7/6h/8AhqstK2qrpKrqm1SyzoLcQFkbUWt08WVMoY1dU5hetcsgVfQrSp1N0oD7REQHq8Xq8QHyV8OCyFfJQGs7y4fJFUCx4XfcfXT26qpZifxW716Ic0tcAWkQQdCFo+3Ng1aEvoh1SnqQLvaPLV48r9ua5V5bTUuJBZXU6NrWi1okTaeMapbKzS0mRcFaTQ2q06H9eSk/4laJ7LFG4a5mqVvk2/EPZA0j8rWVHiadF5zEDv115dFVu2hPNYHYkdUncanyPYUGupbjw2jh1PIG9l81q7RN7dOqoBiecn+391DO0YPzTinvBNjqOYZMARHJv65fJRSWt0MHW1pPda8/aJgX6T3UevtA9V5Jqaw0eqDXU2yjtpoMOPqrKnXBAIMg81zTE4knn29hC82ft2tQd1Zzafu6FY5WfWHkW5XU6hnXzmVNsrbdOu2Wm/MHUeY+9WfiLK008M9wZDUVNjNoyTGmi92xjIGUanXsPzVM6sNVooU99b+wZPZjHXuV8PxJ6qvFYdVjfigOa1bnmxIr1dbrY9gtLKLZsXEuPrp8oWvbOw2chz/h1DevmOn689kpVJXVsbdw+OX2ObeVlJaIloyos1N6r6TlMpLpHPLjBvV3hSqHBhXuEQ8JCIiA9REQHi8IX0vEB8ELwhfcLyEBRbZ3XwuJl1SmA8/6jOB/qR8X/KVpu1Po9rtH/wCeuH9qnCfRzZBPoF06F4Wqmpb06nzIvp3NSnyZw3FbI2jRnPhqhA5sy1J8g0k+4VVX2q6nao11P/e1zPk6F+hHU1gq4Vp1E+d1ll7Opvkao+0Z9UjgTNsMOjhHmFgq45p5j9ErutXd/Du1oUj5sb+CiVd0sIdcNS/ob+Ch+nLuT/UF/wAnDDjBJusRxQmZXa624mAdrhqX9IUWp9HWAP8AoMHkF77h4j36PY46MSOWqxvxTSNf1K6+/wCjXBf+ofNYXfRhg+TF77j4nnvsexyLD43w3hzHQR+vVbTgt8GRx6jkNCfPktuf9GGG5CPZYj9GNHqfkoVPZsKnzBX+OSNDxe8QdJkEk8lBO1nHQFdNp/RvRHIlSmbh0R9VWxsIIhK9b5HKDi6jtBHzUnBUnlwMEldVZudSH1QplDdtjfqhXwtoQ5IpncylzZqOysM8i4IV9QwDlsNHZQHJS2YMK/BncslDR2eVOo4FWzcMsrKK9IkXDYaFaYdsL5p01naEB6i9RAEREAREQBeL1EB5C8hfSID4hMq+0QGPKmRZEQGLIvPDWWEhAYfCTwlmhIQGDwU8FZ4SEBH8FPBUiEhAR/ATwVIhIQGAUl9CmssJCAxhi9DV9wvUB8gL0L1EAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQH/9k=" alt="burger" />
+        <h3>Royal Burger</h3>
+        <p>Mol go‘shti, pishloq, maxsus sous</p>
+        <div class="price">28,000 UZS</div>
+        <button>Buyurtma</button>
+      </div>
+
+      <div class="item">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR14L718aig02XGJa-WCMK4pcisWgL4y81zjw&s">
+        <h3>Spicy Taco</h3>
+        <p>Mol go‘shti, salsa va pishloq bilan</p>
+        <div class="price">24,000 UZS</div>
+        <button>Buyurtma</button>
+      </div>
+
+      <div class="item">
+        <img src="https://www.forumdaily.com/wp-content/uploads/2017/06/Depositphotos_66654751_m-2015.jpg" alt="hotdog" />
+        <h3>Vintage Hotdog</h3>
+        <p>Frankfurter, sous va karamellizatsiyalangan piyoz</p>
+        <div class="price">22,000 UZS</div>
+        <button>Buyurtma</button>
+      </div>
+
+      <div class="item">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTOy3XxPn1zQTdxvc2gi4Gk1qen8iAjXkL_wQ&s" alt="fries" />
+        <h3>Golden Fries</h3>
+        <p>Tuzlangan kartoshka fri</p>
+        <div class="price">12,000 UZS</div>
+        <button>Buyurtma</button>
+      </div>
+
+      <div class="item">
+        <img src="https://www.licious.in/blog/wp-content/uploads/2020/12/Healthy-Crispy-chicken-750x750.jpg" alt="chicken" />
+        <h3>Crunchy Chicken</h3>
+        <p>Qarsildoq panirlangan tovuq</p>
+        <div class="price">35,000 UZS</div>
+        <button>Buyurtma</button>
+      </div>
+
+      <div class="item">
+        <img src="https://img.freepik.com/free-photo/front-view-chocolate-dessert-glass-with-straw_23-2148603311.jpg" alt="shake" />
+        <h3>Chocolate Shake</h3>
+        <p>Shirin, qaymoqli, sovuq ichimlik</p>
+        <div class="price">16,000 UZS</div>
+        <button>Buyurtma</button>
+      </div>
+
+      <div class="item">
+        <img src="https://www.shutterstock.com/image-photo/poznan-pol-aug-13-2019-600nw-2461604023.jpg" alt="cola" />
+        <h3>Cold Cola</h3>
+        <p>Sovuq va yoqimli gazli ichimlik</p>
+        <div class="price">7,000 UZS</div>
+        <button>Buyurtma</button>
+      </div>
+
+      <div class="item">
+        <img src="https://t4.ftcdn.net/jpg/16/51/80/75/360_F_1651807527_5QdRqrIfh3EYHn70OjRws4EqSdyUGzZA.jpg" alt="double burger" />
+        <h3>Double Cheese</h3>
+        <p>Ikki qavat pishloqli burger</p>
+        <div class="price">34,000 UZS</div>
+        <button>Buyurtma</button>
+      </div>
+
+      <div class="item">
+        <img src="https://avatars.mds.yandex.net/get-altay/6264381/2a00000182009cbde06cf8cb60e15a783492/XL" />
+        <h3>Lavash</h3>
+        <p>Ichi pishloqli va go'shtli xamir</p>
+        <div class="price">34,000 UZS</div>
+        <button>Buyurtma</button>
+      </div>
+    </div>
+
+    <footer>
+      © 2025 Maison de FastBite — <i>Old Money Fast Food Culture</i>
+    </footer>
+  </div>
+</body>
+</html>

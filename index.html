@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valora Restaurant | Gruzin Oshxonasi Menyusi</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+/* --- Umumiy --- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #f7f3ef, #eae0d5);
+  color: #3e2c1c;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 15px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* --- Fon animatsiyasi --- */
+body::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="%23d4a57430"/><circle cx="80" cy="80" r="1.5" fill="%238b5e3c20"/><path d="M50 10 Q55 15 50 20 Q45 15 50 10" fill="%23a67c5230"/></svg>') repeat;
+  animation: drift 50s linear infinite;
+  z-index: -1;
+  opacity: 0.25;
+}
+
+@keyframes drift {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(60px, 60px); }
+}
+
+/* --- Sarlavha --- */
+h1 {
+  font-family: 'Playfair Display', serif;
+  text-align: center;
+  font-size: 3.5rem;
+  margin-bottom: 60px;
+  color: #4b382a;
+  text-shadow: 2px 2px 6px rgba(0,0,0,0.15);
+  position: relative;
+  animation: titleGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes titleGlow {
+  0% { text-shadow: 2px 2px 6px rgba(0,0,0,0.15), 0 0 10px rgba(139,94,60,0.2); }
+  100% { text-shadow: 2px 2px 6px rgba(0,0,0,0.15), 0 0 25px rgba(139,94,60,0.5); }
+}
+
+/* --- Menyu grid --- */
+.menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 38px;
+  width: 100%;
+  max-width: 1300px;
+  padding: 0 15px;
+}
+
+/* --- Taom kartasi --- */
+.dish {
+  background: rgba(255,255,255,0.98);
+  border-radius: 30px;
+  padding: 30px 24px;
+  text-align: center;
+  box-shadow: 0 15px 45px rgba(0,0,0,0.14);
+  transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  border: 1px solid rgba(139,94,60,0.12);
+  opacity: 0;
+  transform: translateY(40px);
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+/* Ketma-ket animatsiya */
+.dish:nth-child(1)  { animation-delay: 0.1s; }
+.dish:nth-child(2)  { animation-delay: 0.2s; }
+.dish:nth-child(3)  { animation-delay: 0.3s; }
+.dish:nth-child(4)  { animation-delay: 0.4s; }
+.dish:nth-child(5)  { animation-delay: 0.5s; }
+.dish:nth-child(6)  { animation-delay: 0.6s; }
+.dish:nth-child(7)  { animation-delay: 0.7s; }
+.dish:nth-child(8)  { animation-delay: 0.8s; }
+.dish:nth-child(9)  { animation-delay: 0.9s; }
+.dish:nth-child(10) { animation-delay: 1.0s; }
+.dish:nth-child(11) { animation-delay: 1.1s; }
+.dish:nth-child(12) { animation-delay: 1.2s; }
+.dish:nth-child(13) { animation-delay: 1.3s; }
+.dish:nth-child(14) { animation-delay: 1.4s; }
+.dish:nth-child(15) { animation-delay: 1.5s; }
+.dish:nth-child(16) { animation-delay: 1.6s; }
+.dish:nth-child(17) { animation-delay: 1.7s; }
+.dish:nth-child(18) { animation-delay: 1.8s; }
+.dish:nth-child(19) { animation-delay: 1.9s; }
+.dish:nth-child(20) { animation-delay: 2.0s; }
+.dish:nth-child(21) { animation-delay: 2.1s; }
+
+@keyframes fadeInUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Hover chiziq */
+.dish::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 6px;
+  background: linear-gradient(90deg, #d4a574, #a67c52, #8b5e3c, #a67c52, #d4a574);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.7s ease;
+}
+.dish:hover::before { transform: scaleX(1); }
+
+.dish:hover {
+  transform: translateY(-18px) scale(1.07);
+  box-shadow: 0 35px 70px rgba(0,0,0,0.25);
+  border-color: #d4a574;
+  z-index: 10;
+}
+
+/* Rasm animatsiyasi */
+.dish img {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  margin-bottom: 24px;
+  border-radius: 20px;
+  transition: all 0.6s ease;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  animation: float 6s ease-in-out infinite;
+}
+.dish:hover img {
+  transform: scale(1.2) rotate(4deg);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.25);
+  animation-play-state: paused;
+}
+@keyframes float {
+  0%,100% { transform: translateY(0) rotate(0deg); }
+  50%     { transform: translateY(-18px) rotate(1.5deg); }
+}
+
+/* Matn */
+.dish h3 {
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 10px;
+  font-size: 1.7rem;
+  color: #5a3f2b;
+  transition: color 0.4s ease;
+}
+.dish:hover h3 { color: #8b5e3c; }
+
+.dish h3::after {
+  content: "✻";
+  display: block;
+  font-size: 1.3rem;
+  color: #d4a574;
+  margin-top: 8px;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity: .7; transform: scale(1); }
+  50%     { opacity: 1; transform: scale(1.25); }
+}
+
+.dish p {
+  font-size: .98rem;
+  color: #3e2c1c;
+  margin-bottom: 12px;
+  line-height: 1.55;
+  opacity: .88;
+  transition: opacity .4s ease;
+}
+.dish:hover p { opacity: 1; }
+
+.price {
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: #8b5e3c;
+  position: relative;
+  display: inline-block;
+  transition: all .4s ease;
+}
+.price::before {
+  content: "🔥";
+  position: absolute;
+  left: -28px;
+  top: 50%;
+  transform: translateY(-50%) scale(0);
+  opacity: 0;
+  transition: all .5s ease;
+}
+.dish:hover .price::before {
+  opacity: 1;
+  transform: translateY(-50%) scale(1);
+  left: -30px;
+}
+
+/* YANGI belgi */
+.dish.new::after {
+  content: "YANGI";
+  position: absolute;
+  top: 18px; right: -40px;
+  background: linear-gradient(45deg, #d4a574, #f4c284);
+  color: white;
+  font-size: .85rem;
+  font-weight: 700;
+  padding: 6px 45px;
+  transform: rotate(45deg);
+  box-shadow: 0 3px 10px rgba(0,0,0,.25);
+  animation: flashGlow 2.5s infinite;
+  letter-spacing: 1px;
+}
+@keyframes flashGlow {
+  0%,100% { background: linear-gradient(45deg,#d4a574,#f4c284); box-shadow:0 3px 10px rgba(0,0,0,.25); }
+  50%     { background: linear-gradient(45deg,#f4b143,#d35400); box-shadow:0 5px 20px rgba(212,165,116,.6); }
+}
+
+/* Ikonka */
+.dish .icon {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  font-size: 1.3rem;
+  color: #d4a574;
+  opacity: 0;
+  transition: all .4s ease;
+}
+.dish:hover .icon {
+  opacity: 1;
+  transform: translateX(5px);
+}
+
+/* Responsive */
+@media (max-width:768px) {
+  h1 {font-size:2.8rem;margin-bottom:40px;}
+  .dish img {width:120px;height:120px;}
+  .dish h3 {font-size:1.5rem;}
+}
+@media (max-width:480px) {
+  h1 {font-size:2.3rem;}
+  .dish {padding:24px 18px;}
+  .dish img {width:100px;height:100px;}
+}
+</style>
+</head>
+<body>
+
+<div>
+  <h1>Valora Restaurant | Gruzin Oshxonasi</h1>
+  <div class="menu">
+
+    <!-- 1 -->
+    <div class="dish">
+      <span class="icon"><i class="fas fa-cheese"></i></span>
+      <img src="https://static.tildacdn.com/tild3939-3033-4463-b832-343162343465/___21.png" alt="Khachapuri">
+      <h3>Khachapuri</h3>
+      <p>Gruziyaning mashhur pishirilgan noni, ichida suluguni pishloqi</p>
+      <p class="price">40,000 UZS</p>
+    </div>
+
+    <!-- 2 -->
+    <div class="dish">
+      <span class="icon"><i class="fas fa-drumstick-bite"></i></span>
+      <img src="https://media.istockphoto.com/id/1345890562/photo/georgian-style-khinkali-with-meat-on-a-handmade-ceramic-plate-sprinkled-with-ground-pepper.jpg?s=612x612&w=0&k=20&c=13tN1JO-1dw4qfVYtYXx_UnEUcPJTxu-x_khCR3jd34=" alt="Khinkali">
+      <h3>Khinkali</h3>
+      <p>Go‘sht, piyoz va qora murch bilan to‘ldirilgan xinkali</p>
+      <p class="price">35,000 UZS / 1 dona</p>
+    </div>
+
+    <!-- 3 -->
+    <div class="dish">
+      <span class="icon"><i class="fas fa-bowl-food"></i></span>
+      <img src="https://img.iamcook.ru/old/upl/recipes/cat/u-b0cd48e61c1fde2bc336be6c9b98579c.jpg" alt="Satsivi">
+      <h3>Satsivi</h3>
+      <p>Tovuq go‘shti yong‘oq sousi (bazhe) bilan</p>
+      <p class="price">55,000 UZS</p>
+    </div>
+
+    <!-- 4 -->
+    <div class="dish">
+      <span class="icon"><i class="fas fa-seedling"></i></span>
+      <img src="https://st4.depositphotos.com/1003529/22755/i/450/depositphotos_227550998-stock-photo-traditional-georgian-dish-lobio-made.jpg" alt="Lobio">
+      <h3>Lobio</h3>
+      <p>Qizil loviya, kashnich, sarimsoq va ziravorlar bilan</p>
+      <p class="price">32,000 UZS</p>
+    </div>
+
+    <!-- 5 -->
+    <div class="dish new">
+      <span class="icon"><i class="fas fa-leaf"></i></span>
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSmAMbt6es1zWn8eOA31ys5tCbrs1fCCaVo4g&s" alt="Pkhali">
+      <h3>Pkhali</h3>
+      <p>Ismaloq yoki lavlagi, yong‘oq va ko‘katlar bilan</p>
+      <p class="price">28,000 UZS</p>
+    </div>
+
+    <!-- 6 -->
+    <div class="dish new">
+      <span class="icon"><i class="fas fa-pepper-hot"></i></span>
+      <img src="https://st4.depositphotos.com/25707428/41877/i/450/depositphotos_418773582-stock-photo-dish-turkish-caucasian-cuisine-abu.jpg" alt="Ajapsandali">
+      <h3>Ajapsandali</h3>
+      <p>Qovurilgan baqlajon, qalampir, pomidor va ko‘katlar</p>
+      <p class="price">38,000 UZS</p>
+    </div>
+
+    <!-- 7 -->
+    <div class="dish new">
+      <span class="icon"><i class="fas fa-fire"></i></span>
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQH866H5v2EnRPMfhqC2MKN1NAIHK9ul63wzw&s" alt="Mtsvadi">
+      <h3>Mtsvadi (Shashlik)</h3>
+      <p>Cho‘chqa yoki qo‘y go‘shtidan mangalda pishirilgan</p>
+      <p class="price">65,000 UZS</p>
+    </div>
+
+    <!-- 8 -->
+    <div class="dish">
+      <span class="icon"><i class="fas fa-wine-glass"></i></span>
+      <img src="https://st4.depositphotos.com/19808650/40811/i/450/depositphotos_408114064-stock-photo-close-chakapuli-traditional-georgian-meat.jpg" alt="Chakapuli">
+      <h3>Chakapuli</h3>
+      <p>Qalampir va yong‘oq sousida pishirilgan qo‘y go‘shti</p>
+      <p class="price">70,000 UZS</p>
+    </div>
+
+    <!-- 9 -->
+    <div class="dish">
+      <span class="icon"><i class="fas fa-carrot"></i></span>
+      <img src="https://t3.ftcdn.net/jpg/05/97/20/92/360_F_597209240_gKlR6ccC0UY3r39ywxSNr3lNz4oCgq6E.jpg" alt="Badrijani Nigvzit">
+      <h3>Badrijani Nigvzit</h3>
+      <p>Qovurilgan baqlajon rulosi, yong‘oq ichida</p>
+      <p class="price">35,000 UZS</p>
+    </div>
+
+    <!-- 10 -->
+    <div class="dish new">
+      <span class="icon"><i class="fas fa-bread-slice"></i></span>
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQVgVj2s2p2y0Axx4-j4hjRQm0DIGIja0X-CA&s" alt="Chvishtari">
+      <h3>Chvishtari</h3>
+      <p>Makkajo‘xori noni, suluguni pishloqi bilan</p>
+      <p class="price">30,000 UZS</p>
+    </div>
+
+    <!-- 11 -->
+    <div class="dish new">
+      <span class="icon"><i class="fas fa-fish"></i></span>
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRU3Y6WXFaIjTV5x6L6-rVI-B-_9hjKpsV0AR8aAAx3rj87oarHWU7LazX-gOGYAS3x8Q4&usqp=CAU" alt="Tsotskhali">
+      <h3>Tsotskhali</h3>
+      <p>Gruzin uslubidagi baliq, limon va ko‘katlar bilan</p>
+      <p class="price">75,000 UZS</p>
+    </div>
+
+    <!-- 12 -->
+    <div class="dish">
+      <span class="icon"><i class="fas fa-wine-bottle"></i></span>
+      <img src="https://khvanchkara.net/wp-content/uploads/2018/10/khvanchkara-1.png" alt="Khvanchkara">
+      <h3>Khvanchkara</h3>
+      <p>Gruzin qizil sharobi, yarim shirin</p>
+      <p class="price">120,000 UZS / shisha</p>
+    </div>
+
+    <!-- 13 -->
+    <div class="dish">
+      <span class="icon"><i class="fas fa-lemon"></i></span>
+      <img src="https://klopotenko.com/wp-content/uploads/2021/09/tkemali-so-sliv-na-zimu_siteweb.jpg?v=1631819670" alt="Tkemali">
+      <h3>Tkemali</h3>
+      <p>O‘rik yoki qizil olxo‘ri sousi, achchiq</p>
+      <p class="price">15,000 UZS</p>
+    </div>
+
+    <!-- 14 -->
+    <div class="dish new">
+      <span class="icon"><i class="fas fa-mortar-pestle"></i></span>
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7I_WTfZ805B81L78cx5XZLXFKSbVMxBQVLw&s" alt="Adjika">
+      <h3>Adjika</h3>
+      <p>Achchiq qalampir, sarimsoq va ziravorlar pastasi</p>
+      <p class="price">18,000 UZS</p>
+    </div>
+
+    <!-- 15 -->
+    <div class="dish">
+      <span class="icon"><i class="fas fa-cookie"></i></span>
+      <img src="https://shuba.life/static/content/thumbs/1824x912/0/76/mjs4hw---c2x1x50px50p-up--c6b416681889cae4d07841e88a80f760.jpg" alt="Gozinaki">
+      <h3>Gozinaki</h3>
+      <p>Asal va yong‘oqdan tayyorlangan shirinlik</p>
+      <p class="price">25,000 UZS</p>
+    </div>
+
+    <!-- 16 -->
+    <div class="dish new">
+      <span class="icon"><i class="fas fa-drumstick-bite"></i></span>
+      <img src="https://st2.depositphotos.com/4249115/11341/i/450/depositphotos_113410542-stock-photo-chicken-tabaka-with-sauce-on.jpg" alt="Tabaka">
+      <h3>Tabaka</h3>
+      <p>Qovurilgan tovuq, sarimsoq sousi bilan</p>
+      <p class="price">60,000 UZS</p>
+    </div>
+
+    <!-- 17 -->
+    <div class="dish">
+      <span class="icon"><i class="fas fa-wheat-awn"></i></span>
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRoKQ72TLaVzsPP2HaNxGw3G7ALtgkZq-yNKw&s" alt="Mchadi">
+      <h3>Mchadi</h3>
+      <p>Makkajo‘xori unidan pishirilgan non</p>
+      <p class="price">12,000 UZS</p>
+    </div>
+
+    <!-- 18 -->
+    <div class="dish new">
+      <span class="icon"><i class="fas fa-blender"></i></span>
+      <img src="https://recipes.handmade39.ru/wp-content/uploads/2017/11/Churchkhela-1300x975.jpg" alt="Churchkhela">
+      <h3>Churchkhela</h3>
+      <p>Yong‘oq va uzum sharbati shirinligi</p>
+      <p class="price">22,000 UZS</p>
+    </div>
+
+    <!-- 19 -->
+    <div class="dish">
+      <span class="icon"><i class="fas fa-mug-hot"></i></span>
+      <img src="https://www.kulina.ru/images/art/39419.jpg" alt="Choy po-gruzinski">
+      <h3>Choy po-gruzinski</h3>
+      <p>Qora choy, limon va asal bilan</p>
+      <p class="price">10,000 UZS</p>
+    </div>
+
+    <!-- 20 YANGI -->
+    <div class="dish new">
+      <span class="icon"><i class="fas fa-bowl-rice"></i></span>
+      <img src="https://www.shutterstock.com/image-photo/georgian-soup-kharcho-beef-260nw-2507868205.jpg" alt="Kharcho">
+      <h3>Kharcho</h3>
+      <p>Qo‘y go‘shti, guruch, yong‘oq va tkemali bilan qaynoq sho‘rva</p>
+      <p class="price">48,000 UZS</p>
+    </div>
+
+    <!-- 21 YANGI -->
+    <div class="dish new">
+      <span class="icon"><i class="fas fa-pizza-slice"></i></span>
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRmQYhPjFTpX0UZxOjwywGi9S6G4DlhYdcekfK2125Bb8EqoFphjfWpR-_vtfjWOn46HMw&usqp=CAU" alt="Imeruli Khachapuri">
+      <h3>Imeruli Khachapuri</h3>
+      <p>Oddiy doira shaklidagi xachapuri, ichida suluguni</p>
+      <p class="price">38,000 UZS</p>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
